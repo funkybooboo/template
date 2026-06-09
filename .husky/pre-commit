@@ -1,8 +1,11 @@
 #!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
 
 # Run fast checks before every commit.
 # Keep this fast -- it runs on every commit.
 # Slow checks (tests, build) belong in pre-push or CI.
 
+# Scan staged changes for secrets FIRST -- block the commit if found.
+mise run secrets:scan:staged
+
+# Then run format/lint checks.
 mise run format:check && mise run lint

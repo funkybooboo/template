@@ -1,5 +1,6 @@
 [tools]
 # node = "lts" # Uncomment to pin node version
+gitleaks = "latest"
 
 [tasks.setup]
 description = "Setup development environment (install dependencies)"
@@ -294,6 +295,14 @@ run = """
 # pre-commit install        # Python (pre-commit)
 echo "Add 'git:hooks' command for your project"
 """
+
+[tasks."secrets:scan"]
+description = "Scan for secrets in the entire repository"
+run = "gitleaks detect --no-banner -v"
+
+[tasks."secrets:scan:staged"]
+description = "Scan staged changes for secrets (used by pre-commit hook)"
+run = "gitleaks protect --staged --no-banner -v"
 
 [tasks."docker:build"]
 description = "Build Docker image"

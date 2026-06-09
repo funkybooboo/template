@@ -1,0 +1,25 @@
+# Gitleaks configuration
+# Docs: https://github.com/gitleaks/gitleaks
+
+title = "Gitleaks Secret Scan"
+
+[extend]
+# Use the default built-in rules as a base
+useDefault = true
+
+# Global allowlist - add entries here to suppress false positives.
+# Use `gitleaks detect --no-banner -v` to find specific rule IDs.
+[allowlist]
+description = "Global allowlist for known false positives"
+paths = [
+    '''.env\.example$''',
+    '''.env\.ci$''',
+    '''.env\.test$''',
+]
+
+# Add more rule-specific allowlists as needed:
+# [[rules]]
+# id = "ignore-test-fixtures"
+# description = "Ignore test fixture secrets"
+# [[rules.allowlist]]
+# paths = ['''tests/''']
