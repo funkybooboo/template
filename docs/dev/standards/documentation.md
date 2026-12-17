@@ -33,6 +33,10 @@ journal, or a place to think out loud.
    (`docs/user/`, `docs/dev/`) is named for the singular role it
    serves; a mass noun (`history/`) is one thing.
    Same rule outside docs: `tools/`, `tests/`, not `tool/`.
+8. **The reader is a human.** Write for a person who has never
+   seen this repo or its history. Agents are not a second audience
+   -- they read the same docs on a human's behalf, so there is one
+   layer of documentation, never a parallel agent-facing one.
 
 ## Where things live
 
