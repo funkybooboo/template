@@ -31,14 +31,18 @@ and delete it:
    tasks in their own namespace); the commented stack job in
    `.github/workflows/ci.yml` calls the same tasks. Delete every
    slot you don't use.
-5. **Seed the rulebook.** Replace the example row in
+5. **Protect the trunk.** Turn on branch protection: require pull
+   requests, with the CI **All Checks** job as the single required
+   status check.
+6. **Seed the rulebook.** Replace the example row in
    [RULEBOOK.md](./RULEBOOK.md) with the rules this repo actually
    enforces, as they prove themselves.
-6. **Write the first story** in [plans/stories/](./plans/stories/)
-   and queue it on [plans/roadmap.md](./plans/roadmap.md).
-7. **Delete this checklist** and the marked examples (the example
-   row in the rulebook, the example open question, the example
-   history record) once real ones exist.
+7. **Write the first story** in [plans/stories/](./plans/stories/)
+   (the worked example there shows the shape) and queue it on
+   [plans/roadmap.md](./plans/roadmap.md).
+8. **Delete this checklist** and the marked examples (the example
+   rulebook row, the example story, the example open question, the
+   example history record) once real ones exist.
 
 Porting into an existing repo instead?
 [ADOPTION.md](./ADOPTION.md) is the map.

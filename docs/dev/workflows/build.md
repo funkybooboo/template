@@ -32,6 +32,16 @@ format); CI runs the same gate plus the rulebook check on every push.
 A red build is never an inconvenience to route around -- it is the
 system doing its job.
 
+## Dependencies and updates
+
+- Advisories are triaged the moment they are seen -- they never
+  wait for a release to be looked at.
+- Pins roll deliberately (`devenv update` for the runtime, the
+  dependency slots for the stack) and never ahead of compatibility:
+  a pin that outruns what it supports is a defect, not freshness.
+- Every roll is a small, story-cited commit, and the gate runs on
+  it.
+
 ## Review
 
 The PR checklist, for the reviewer (even when the reviewer is you,

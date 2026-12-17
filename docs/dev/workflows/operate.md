@@ -18,8 +18,18 @@ survive; change the repo, then converge the running thing to it.
 - The runtime is declared and locked, like everything the repo runs:
   what the service needs is pinned, so the deploy is the same today
   and on a fresh machine.
-- One heavy operation per window; verify after every change with the
-  read-only check before touching anything else.
+- Two commands, never confused: **verify** is the read-only drift
+  check anyone can run any time; **converge** is the mutating apply.
+  Verify runs before and after every converge. One heavy operation
+  per window.
+
+## State
+
+- State that cannot be regenerated has a backup declared in the
+  repo: what is backed up, where it lands, how a restore is proven.
+- Extract before wipe -- never destroy the only copy of something
+  on the way to replacing it. The backup keeps running through the
+  work.
 
 ## Monitor
 

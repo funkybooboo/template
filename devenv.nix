@@ -46,6 +46,9 @@
     "guard:rulebook" = {
       exec = "cd \"$DEVENV_ROOT\" && bash tools/rulebook.sh";
     };
+    "guard:selftest" = {
+      exec = "cd \"$DEVENV_ROOT\" && bash tools/selftest.sh";
+    };
     "secrets:scan" = {
       exec = "cd \"$DEVENV_ROOT\" && gitleaks detect --no-banner --redact -v";
     };

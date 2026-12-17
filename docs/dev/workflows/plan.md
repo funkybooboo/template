@@ -39,6 +39,11 @@ The rules that make a story healthy:
 - **Negotiable.** The story captures the need; how to meet it is a
   conversation between the roles and the builders.
 
+A spike is a story too -- a dev-role story whose deliverable is
+knowledge: research, a prototype, a comparison. Its record lands in
+[plans/specs/](../../../plans/specs/), and what it teaches graduates
+into a story or an ADR.
+
 ## Queue it
 
 The roadmap, [plans/roadmap.md](../../../plans/roadmap.md), is the

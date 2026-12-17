@@ -22,5 +22,10 @@ What a guide is not:
 - A substitute for the standards ([../standards/](../standards/)) --
   those hold for every guide written here.
 
+A guide also carries its part's traps: the gotchas that have bitten,
+each with its condition, its fix, and where the fix lives. A trap
+that can be mechanized is not re-documented here -- it graduates to
+the rulebook ([fix.md](../workflows/fix.md)).
+
 Guides update with the code they describe, in the same change
 ([documentation.md](../standards/documentation.md)).

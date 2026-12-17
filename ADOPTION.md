@@ -30,10 +30,12 @@ repo's lived experience wins until its owner says otherwise.
 3. Seed the piece with the receiving repo's reality: real roles and
    prefixes, a first story, the rules that repo actually enforces.
    Never carry over this repo's example rows as if they were rules.
-4. Prove it fires there: break something on purpose and watch the
-   check fail.
+4. Prove it fires there: run the toolbelt's self-test
+   (`tools/selftest.sh`) after the port, then break something on
+   purpose and watch the repo's own checks fail. A rule ported
+   without its proof step is a guess.
 5. Record what you did -- in the receiving repo, in its own
-   conventions. A rule ported without its proof step is a guess.
+   conventions.
 
 ## When NOT to port
 

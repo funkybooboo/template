@@ -12,6 +12,7 @@ check, or when something just fired and you want to know what.
 | `.githooks/pre-commit` | every commit | gitleaks on staged changes, then the full lint gate |
 | `.githooks/commit-msg` | every commit | the message, via `tools/commitlint.sh` |
 | `tools/lint.sh` | pre-commit, and CI on every push | shell syntax, JSON validity, ASCII, the grep-c trap, the rulebook |
+| `tools/selftest.sh` | before landing a guard change, and CI on every push | fires every guard on a real violation, then passes clean |
 | `tools/rulebook.sh check` | inside the lint gate, and CI | every enforced rule has an enforcer and a live proof; the table is never empty |
 | CI (`.github/workflows/ci.yml`) | every push and PR | the lint gate, the rulebook check, a secret scan -- the same commands, so local green means CI green |
 
@@ -31,6 +32,7 @@ repo root themselves.
 | `tools/commitlint.sh` | validates commit messages: Conventional Commits, plus a `Story:` footer when this repo names story prefixes (`STORY_PREFIXES`, empty by default) |
 | `tools/rulebook.sh` | `add` a rule row, `list` them, `check` them; check fails on an empty table, an incomplete row, or an expired exemption |
 | `tools/lint.sh` | the repo gate -- the local mirror of what CI checks |
+| `tools/selftest.sh` | fires every guard on a staged real violation, then runs the gate clean; the proofs behind the rulebook, rerunnable |
 | `tools/lib.sh` | shared helpers; sourced by the others, never executed |
 
 ## How to add a check
@@ -44,6 +46,15 @@ When a defect teaches a rule (the method:
 3. Add the rulebook row: `tools/rulebook.sh add "rule" "enforcer"
    "proof sha"`.
 4. CI runs the gate, so nothing else needs wiring.
+
+## The self-test
+
+Every guard's proof is one command: `tools/selftest.sh`
+(`devenv tasks run guard:selftest`) stages real violations, watches
+each check fire and name its violation, cleans up, and passes the
+full gate. Run it after changing any guard; CI runs it on every
+push. A check that stops firing is caught by the self-test, not by
+the next real defect.
 
 ## devenv tasks
 

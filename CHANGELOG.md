@@ -15,6 +15,25 @@ and entries here link there when a reader would want it.
 
 ### Added
 
+- `tools/selftest.sh` (`devenv tasks run guard:selftest`, a CI job):
+  fires every guard on a real violation -- bad commits, a broken
+  rulebook, staged bad files -- and then passes the full gate clean.
+  The proofs behind the rulebook are now one command, run on every
+  push.
+- Dependency and update policy in
+  [build.md](./docs/dev/workflows/build.md): advisories are triaged
+  on sight, pins roll deliberately and never ahead of compatibility.
+- [operate.md](./docs/dev/workflows/operate.md) names the
+  verify/converge pair (the read-only drift check vs the mutating
+  apply) and gains the state doctrine: unregenerable state has a
+  declared, proven backup; extract before wipe.
+- Spike stories have a home
+  ([plan.md](./docs/dev/workflows/plan.md)): a dev-role story whose
+  record lands in plans/specs/.
+- Developer guides ([guides/README.md](./docs/dev/guides/README.md))
+  carry their part's traps: condition, fix, and where the fix lives.
+- The instantiate checklist gains a branch-protection step (All
+  Checks as the single required status check).
 - Link resolution joined the lint gate: every relative markdown
   link must point at a file that exists. It proved itself on its
   first run, catching pre-v2 links that survived the devenv
