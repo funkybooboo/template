@@ -47,7 +47,8 @@ until its owner says otherwise.
 
 ## Keeping up with the template
 
-This repo is versioned (`git tag`, [CHANGELOG.md](./CHANGELOG.md)).
-To see what changed since a repo adopted a piece, diff against the
-tag recorded in that repo's adoption commit and port forward what
+The template's versions are its git tags and its GitHub releases --
+the files inside the tree are seeds, not the template's own
+records. To see what changed since a repo adopted a piece, compare
+the release it adopted against the latest, and port forward what
 still fits.
