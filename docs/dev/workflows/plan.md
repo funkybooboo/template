@@ -14,19 +14,10 @@ it is an idea, and it belongs in
 
 ## Write the story
 
-A story is one file in [plans/stories/](../../../plans/stories/):
-
-```markdown
-# <PREFIX>-NNN: short title
-
-As a <role>, I want <capability>, so that <benefit>.
-
-## Acceptance criteria
-
-Given <a state>, when <an action>, then <an outcome>.
-```
-
-The rules that make a story healthy:
+A story is one file in [plans/stories/](../../../plans/stories/) --
+the format, the healthy-story rules below, and the lifecycle all
+live in [stories/README.md](../../../plans/stories/README.md), the
+format's one home. What the workflow adds here:
 
 - **Vertical slices.** A story delivers something its role can see.
   "Build the API" is not a story; "as a user, I can request my data
@@ -55,9 +46,10 @@ already made go in [plans/adrs/](../../../plans/adrs/) as ADRs; the reasoning be
 
 ## Dead ideas
 
-An idea that dies is removed completely: the story file, the roadmap
-line, any design records. Git history is the archive; the repo records
-no dead ideas.
+An idea that dies is removed completely, in every place it was
+recorded. The rule and its reasons live in
+[plans/README.md](../../../plans/README.md), the planning layer's
+one home for it.
 
 ## After planning
 

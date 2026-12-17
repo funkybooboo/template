@@ -33,7 +33,7 @@ Four states, each owned by one document:
 
 Verify is not a state you enter -- it is the floor under every other
 one: the hooks and CI run the same gate on every commit and push, and
-green means go, red stops work ([the assembly](../reference/tooling.md)).
+green means go, red stops work ([the assembly](../guides/tooling.md)).
 
 Two recorders cut across every state, invoked from wherever they are
 needed:
@@ -43,13 +43,17 @@ needed:
 - **Document** -- the docs update in the same change that changes
   behavior ([documentation.md](../standards/documentation.md)).
 
-A day in the life: enter the environment, read the roadmap's top. No
-story there? Plan writes one. Build cycles red/green/refactor with
-the hooks firing on every commit. CI judges the PR -- red is not a
-nuisance, it is Fix doing its job. Merge flips the story done, the
-dated record lands, and the roadmap's next story is already queued.
-Anything that went wrong on the way taught the rulebook something, so
-the next pass through the loop cannot repeat it.
+A day in the life, one pass through the loop:
+
+- Enter the environment, read the roadmap's top.
+- No story there? Plan writes one.
+- Build cycles red/green/refactor, the hooks firing on every commit.
+- CI judges the PR -- red is not a nuisance, it is Fix doing its
+  job.
+- Merge flips the story done, the dated record lands, and the
+  roadmap's next story is already queued.
+- Anything that went wrong on the way taught the rulebook
+  something, so the next pass through the loop cannot repeat it.
 
 The project's needs trump the template: adapt the loop, but keep a
 loop.

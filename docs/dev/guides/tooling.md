@@ -31,7 +31,7 @@ repo root themselves.
 |---|---|
 | `tools/commitlint.sh` | validates commit messages: Conventional Commits, plus a `Story:` footer when this repo names story prefixes (`STORY_PREFIXES`, empty by default) |
 | `tools/rulebook.sh` | `add` a rule row, `list` them, `check` them; check fails on an empty table, an incomplete row, or an expired exemption |
-| `tools/lint.sh` | the repo gate -- the local mirror of what CI checks |
+| `tools/lint.sh` | the lint gate -- the local mirror of what CI checks |
 | `tools/selftest.sh` | fires every guard on a staged real violation, then runs the gate clean; the proofs behind the rulebook, rerunnable |
 | `tools/lib.sh` | shared helpers; sourced by the others, never executed |
 

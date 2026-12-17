@@ -19,5 +19,4 @@ For how work flows from here: [../docs/dev/workflows/plan.md](../docs/dev/workfl
 
 <!-- Queued stories, in order. -->
 
-<!-- A dead idea is removed completely: the story file, this line,
-     any design records. Git history is the archive. -->
+<!-- A dead idea is removed completely -- see plans/README.md. -->

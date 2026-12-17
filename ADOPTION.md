@@ -5,10 +5,11 @@ existing repo.
 When you would read this: you maintain a repo that did not start
 here, and you want what this template has.
 
-The stance up front: these are foundations, not walls. Port what the
-receiving repo's needs justify. Reconcile with the conventions that
-repo already has -- when the repo and the template disagree, the
-repo's lived experience wins until its owner says otherwise.
+The stance up front: these are foundations, not walls.
+Port what the receiving repo's needs justify.
+Reconcile with the conventions that repo already has -- when the
+repo and the template disagree, the repo's lived experience wins
+until its owner says otherwise.
 
 ## The pieces, and what each depends on
 

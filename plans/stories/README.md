@@ -50,5 +50,5 @@ planned
 Every commit cites the story it serves in a `Story: <PREFIX>-NNN`
 footer once prefixes are set in `tools/commitlint.sh`.
 
-A dead idea is removed completely -- story file, roadmap line, any
-spec records. Git history is the archive.
+A dead idea is removed completely -- the rule lives in
+[../README.md](../README.md).

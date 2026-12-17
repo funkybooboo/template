@@ -54,7 +54,7 @@ Porting into an existing repo instead?
 | [Documentation](./docs/README.md) | the docs map, with a when-to-read index |
 | [Workflows](./docs/dev/workflows/) | plan, build, ship, fix -- the day-to-day loop |
 | [Standards](./docs/dev/standards/) | code, testing, design, writing, documentation |
-| [Tooling](./docs/dev/reference/tooling.md) | the toolbelt and how the guards are wired |
+| [Tooling](./docs/dev/guides/tooling.md) | the toolbelt and how the guards are wired |
 | [Rulebook](./RULEBOOK.md) | every enforced rule, its enforcer, its proof |
 | [Plans](./plans/README.md) | roadmap, stories, ADRs, specs, history, open questions |
 | [Adoption](./ADOPTION.md) | porting pieces of this into an existing repo |

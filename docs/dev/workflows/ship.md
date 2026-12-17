@@ -25,11 +25,11 @@ a fact, not a feeling.
 
 ## After shipping
 
-The roadmap's next story is already queued. If what you just shipped
-taught the repo something -- a defect class, a rule that proved
-itself, a guard that should exist -- that lands in
-[fix.md](./fix.md) and [RULEBOOK.md](../../../RULEBOOK.md) before
-the next story starts.
+The roadmap's next story is already queued.
+If what you just shipped taught the repo something -- a defect
+class, a rule that proved itself, a guard that should exist -- that
+lands in [fix.md](./fix.md) and [RULEBOOK.md](../../../RULEBOOK.md)
+before the next story starts.
 
 The project's needs trump the template: adapt this workflow, but keep
 the shipped record honest.

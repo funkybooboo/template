@@ -13,7 +13,7 @@ devenv shell          # one-time setup: builds the locked runtime, wires git hoo
 ## Commands
 
 ```bash
-devenv tasks run guard:lint         # the repo gate: shell syntax, json, ascii, rulebook
+devenv tasks run guard:lint         # the lint gate: shell syntax, json, ascii, rulebook
 devenv tasks run guard:rulebook-check
 devenv tasks run secrets:scan
 devenv tasks list     # everything else; stack slots are marked
@@ -34,7 +34,7 @@ The day-to-day loop is four documents:
   [testing.md](docs/dev/standards/testing.md),
   [design.md](docs/dev/standards/design.md)
 - Every file's prose: [docs/dev/standards/writing.md](docs/dev/standards/writing.md)
-- The toolbelt and the guards: [docs/dev/reference/tooling.md](docs/dev/reference/tooling.md)
+- The toolbelt and the guards: [docs/dev/guides/tooling.md](docs/dev/guides/tooling.md)
 
 ## Commit rules
 

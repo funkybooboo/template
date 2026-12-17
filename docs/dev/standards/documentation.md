@@ -31,7 +31,7 @@ journal, or a place to think out loud.
 7. **Directories are plural** unless they name one thing:
    `stories/`, `guides/`, `specs/` hold many; a role home
    (`docs/user/`, `docs/dev/`) is named for the singular role it
-   serves; a mass noun (`reference/`, `history/`) is one thing.
+   serves; a mass noun (`history/`) is one thing.
    Same rule outside docs: `tools/`, `tests/`, not `tool/`.
 
 ## Where things live
@@ -40,7 +40,7 @@ journal, or a place to think out loud.
 - How an agent works here: `AGENTS.md` (a router; it holds no rules)
 - The day-to-day loop: [workflows/](../workflows/)
 - What good looks like: [standards/](./)
-- The toolbelt: [reference/tooling.md](../reference/tooling.md)
+- The toolbelt: [guides/tooling.md](../guides/tooling.md)
 - Feature-specific developer guides: [guides/](../guides/) -- the
   home grows only when a real guide exists
 - What is enforced and why: [RULEBOOK.md](../../../RULEBOOK.md)

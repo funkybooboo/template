@@ -32,9 +32,9 @@ household, API client. Adding one is three moves:
 2. Set the prefix in `tools/commitlint.sh` (`STORY_PREFIXES`).
 3. Create its docs home under `docs/`, like the user home.
 
-The admission rule for all of them: nothing is done that does not
-make one of the named roles better. Work that cannot name its role
-is an open question, not a story.
+Every role answers to the admission rule in
+[the plan workflow](../docs/dev/workflows/plan.md): work that cannot
+name its role is an open question, not a story.
 
 ## The workflow
 

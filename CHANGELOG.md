@@ -13,6 +13,18 @@ and entries here link there when a reader would want it.
 
 ## [Unreleased]
 
+### Changed
+
+- `docs/dev/reference/` merged into
+  [docs/dev/guides/](./docs/dev/guides/) -- the difference between
+  a reference page and a guide was not worth a directory; the
+  toolbelt map moved and every link follows.
+- The wording pass against the repo's own writing standard: the
+  dead-ideas doctrine and the admission rule each have one home
+  with links from the rest; the story format lives only in
+  stories/README.md; multi-sentence paragraphs are rewrapped one
+  sentence per line; "lint gate" is the one term, not "repo gate".
+
 ### Added
 
 - `tools/selftest.sh` (`devenv tasks run guard:selftest`, a CI job):

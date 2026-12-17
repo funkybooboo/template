@@ -34,7 +34,7 @@ and a docs home like these two. The process lives in
 |---|---|
 | [dev/workflows/](./dev/workflows/) | the day-to-day loop: plan, build, ship, fix |
 | [dev/standards/](./dev/standards/) | what good code, tests, design, and prose look like |
-| [dev/reference/](./dev/reference/) | the toolbelt and how the repo's guards are wired |
+| [dev/guides/](./dev/guides/) | the toolbelt and guards today; feature-specific guides as they appear |
 
 ## The when-to-read index
 
@@ -51,7 +51,7 @@ and a docs home like these two. The process lives in
 | [standards/design.md](./dev/standards/design.md) | before modeling a domain or drawing a boundary |
 | [standards/writing.md](./dev/standards/writing.md) | while writing any file |
 | [standards/documentation.md](./dev/standards/documentation.md) | before adding or editing a doc |
-| [reference/tooling.md](./dev/reference/tooling.md) | before adding a check, a tool, or wondering what just fired |
+| [guides/tooling.md](./dev/guides/tooling.md) | before adding a check, a tool, or wondering what just fired |
 
 Everything the repo enforces is registered in
 [RULEBOOK.md](../RULEBOOK.md). Everything this repo is and how to
