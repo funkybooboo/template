@@ -1,36 +1,54 @@
 # Documentation
 
-Everything you need to understand, build, and contribute to this project.
+For anyone opening this repo: the map of what to read and when.
 
-## Developer Guide
+## How docs work here
 
-| # | Document | What it covers |
-|---|----------|----------------|
-| 00 | [Table of Contents](./00-table-of-contents.md) | Full index |
-| 01 | [Introduction](./01-introduction.md) | What this project is and the values behind it |
-| 02 | [Getting Started](./02-getting-started.md) | Setup, config, and your first run |
-| 03 | [Architecture](./03-architecture.md) | How the project is structured and why |
-| 04 | [Code Standards](./04-code-standards.md) | Naming, style, error handling, and enforcement |
-| 05 | [Testing](./05-testing.md) | Philosophy, pyramid, no-mocks policy, TDD |
-| 06 | [Contributing](./06-contributing.md) | How to get involved |
-| 07 | [Git Workflow](./07-git-workflow.md) | Branching, commits, PRs, and clean history |
-| 08 | [Design Patterns](./08-design-patterns.md) | Adapters, DI, repository, result, and more |
-| 09 | [Feature Development Loop](./09-feature-development-loop.md) | Story -> tests -> implement -> ship |
-| 10 | [Documentation Standards](./10-documentation-standards.md) | How to write and maintain docs |
+- **Every document is written for one kind of reader.** Documents are
+  organized into role homes; a doc names its home.
+- **Every document opens with two lines:** who it is for, and when you
+  would read it. If a doc cannot answer both, it does not exist.
+- **Each kind of truth has one home.** Every other mention links there
+  instead of repeating it. If you find yourself restating something,
+  link it.
+- **Docs update with the code.** A change that changes behavior updates
+  the doc in the same commit.
 
-## User Documentation
+## Role homes
 
-End-user guides live in [`user/`](./user/). Written for people who use the project, not people who build it.
+| Home | Serves | Contents |
+|---|---|---|
+| [user/](./user/) | the people who use what this repo builds | getting started, usage, configuration |
+| [dev/](./dev/) | the people who change this repo (humans and the agents acting for them) | workflows, standards, reference |
 
-| Document | What it covers |
-|----------|----------------|
-| [Getting Started](./user/getting-started.md) | Install, first run, basic usage, configuration |
+A repo discovers more roles as it grows (operator, contributor,
+household, API client): each new role gets a prefix for its stories
+and a docs home like these two. The process lives in
+[plans/README.md](../plans/README.md).
 
-## Developer Guides
+## The developer home
 
-Feature-specific developer guides live in [`developer/`](./developer/). Written for contributors and maintainers.
+| Path | What it holds |
+|---|---|
+| [dev/workflows/](./dev/workflows/) | the day-to-day loop: plan, build, ship, fix |
+| [dev/standards/](./dev/standards/) | what good code, tests, design, and prose look like |
+| [dev/reference/](./dev/reference/) | the toolbelt and how the repo's guards are wired |
 
----
+## The when-to-read index
 
-> All documentation is plain text (Markdown), version controlled, and reviewed in pull requests.
-> Update docs in the same PR as the code they describe.
+| Read | When |
+|---|---|
+| [workflows/plan.md](./dev/workflows/plan.md) | before proposing or starting any piece of work |
+| [workflows/build.md](./dev/workflows/build.md) | before writing code |
+| [workflows/ship.md](./dev/workflows/ship.md) | when acceptance criteria pass |
+| [workflows/fix.md](./dev/workflows/fix.md) | when something breaks, fails a check, or gets corrected |
+| [standards/code.md](./dev/standards/code.md) | while writing any code |
+| [standards/testing.md](./dev/standards/testing.md) | while writing any test |
+| [standards/design.md](./dev/standards/design.md) | before modeling a domain or drawing a boundary |
+| [standards/writing.md](./dev/standards/writing.md) | while writing any file |
+| [standards/documentation.md](./dev/standards/documentation.md) | before adding or editing a doc |
+| [reference/tooling.md](./dev/reference/tooling.md) | before adding a check, a tool, or wondering what just fired |
+
+Everything the repo enforces is registered in
+[RULEBOOK.md](../RULEBOOK.md). Everything this repo is and how to
+start it is [README.md](../README.md).
