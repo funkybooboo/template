@@ -12,7 +12,10 @@ Licensed under [AGPL-3.0](./LICENSE).
 
 ## Using this template
 
-Clone, then work the checklist and delete it:
+On GitHub, this repo is a template repository: the green **Use this
+template** button creates a new repo with this tree in one click. Or
+clone it and delete the `.git` directory. Then work the checklist
+and delete it:
 
 1. **Name it.** Replace `Project Name`, this one-liner, and every
    marked placeholder you find.
@@ -21,11 +24,13 @@ Clone, then work the checklist and delete it:
    you discover them; set their prefixes in
    `tools/commitlint.sh` (`STORY_PREFIXES`) so every commit cites
    its story.
-3. **Run setup.** `mise run setup` wires the git hooks and installs
-   the tools.
-4. **Fill the stack slots.** The marked tasks at the bottom of
-   `mise.toml`, the commented job in `.github/workflows/ci.yml`, and
-   your `.gitignore` sections. Delete every slot you don't use.
+3. **Enter the environment.** [devenv](https://devenv.sh) is the
+   front door: `devenv shell` builds the hash-locked runtime (nix is
+   the prerequisite) and wires the git hooks.
+4. **Add your stack.** Packages and tasks go in `devenv.nix` (stack
+   tasks in their own namespace); the commented stack job in
+   `.github/workflows/ci.yml` calls the same tasks. Delete every
+   slot you don't use.
 5. **Seed the rulebook.** Replace the example row in
    [RULEBOOK.md](./RULEBOOK.md) with the rules this repo actually
    enforces, as they prove themselves.
@@ -47,7 +52,7 @@ Porting into an existing repo instead?
 | [Standards](./docs/dev/standards/) | code, testing, design, writing, documentation |
 | [Tooling](./docs/dev/reference/tooling.md) | the toolbelt and how the guards are wired |
 | [Rulebook](./RULEBOOK.md) | every enforced rule, its enforcer, its proof |
-| [Plans](./plans/README.md) | roadmap, stories, ADRs, history, open questions |
+| [Plans](./plans/README.md) | roadmap, stories, ADRs, specs, history, open questions |
 | [Adoption](./ADOPTION.md) | porting pieces of this into an existing repo |
 | [Changelog](./CHANGELOG.md) | what changed, for humans |
 

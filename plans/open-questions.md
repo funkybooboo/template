@@ -7,7 +7,7 @@ unmade choice, or when you have a question the repo cannot answer
 yet.
 
 The boundary: a question that has been answered becomes an ADR in
-[design/](./design/) and is deleted from here. A question that is
+[adrs/](./adrs/) and is deleted from here. A question that is
 merely recorded is not being avoided -- it is being kept findable.
 
 Format, one section per question:
