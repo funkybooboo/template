@@ -1,6 +1,8 @@
 # Documentation
 
 For anyone opening this repo: the map of what to read and when.
+When you would read this: first contact with the docs, or when you
+need a fact and cannot remember which file owns it.
 
 ## How docs work here
 

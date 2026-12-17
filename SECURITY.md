@@ -1,5 +1,8 @@
 # Security Policy
 
+<!-- Template placeholder: replace the contact methods below with
+     this project's real private channels before accepting reports. -->
+
 ## Reporting a Vulnerability
 
 **Do not report security vulnerabilities through public GitHub issues.**

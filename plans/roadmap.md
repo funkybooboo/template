@@ -1,5 +1,9 @@
 # Roadmap
 
+For anyone deciding what to work on next.
+When you would read this: at the start of a piece of work, or when
+the order of work should change.
+
 The queue. The list is the plan: stories in the order they should be
 done. Edit the order whenever the order should change.
 
