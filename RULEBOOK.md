@@ -34,4 +34,4 @@ on the real defect; add the row. The full method lives in
 [docs/dev/workflows/fix.md](docs/dev/workflows/fix.md).
 | the runtime is locked -- every tool the guards invoke comes from devenv.nix, never the machine | tools/lib.sh re-exec under pinned bash + CI on the locked runtime | fec3423 |
 | every relative markdown link points at a file that exists | tools/lint.sh (link resolution) | 834a727 |
-| every guard's proof is rerunnable from one command | tools/selftest.sh (guard:selftest, CI selftest job) | backfilled with the sha of the commit that adds this check |
+| every guard's proof is rerunnable from one command | tools/selftest.sh (guard:selftest, CI selftest job) | 7768f40 |
