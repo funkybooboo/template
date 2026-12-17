@@ -70,7 +70,36 @@ while IFS= read -r f; do
 done < <(git ls-files | grep -E '\.(sh|md|json|toml|yml|yaml|txt|conf|cfg|ini)$')
 [ $_bad -eq 0 ] && ok "agent-written content is ascii-clean"
 
-# 4. The grep-c trap: grep exits 1 on zero matches, so any `grep -c`
+# 4. Link resolution: every relative markdown link points at a file
+#    that exists. Docs drift when structure changes -- a renamed or
+#    deleted target leaves readers at a dead link. Anchors are not
+#    checked: slug rules vary by renderer; the durable defect class
+#    is the dangling target.
+step "link resolution"
+_bad=0
+while IFS= read -r bad; do
+    fail "dangling link: $bad"
+    _bad=1
+done < <(python3 - "$REPO_ROOT" <<'PYEOF'
+import re, subprocess, sys, os
+root = sys.argv[1]
+tracked = subprocess.run(
+    ["git", "ls-files", "*.md"], cwd=root,
+    capture_output=True, text=True).stdout.splitlines()
+for f in tracked:
+    text = open(os.path.join(root, f), encoding="utf-8", errors="replace").read()
+    for m in re.finditer(r"\]\(([^)#\s]+?)(?:#[^)]*)?\)", text):
+        link = m.group(1).strip()
+        if link.startswith(("http", "mailto")):
+            continue
+        target = os.path.normpath(os.path.join(root, os.path.dirname(f), link))
+        if not os.path.exists(target):
+            print(f"{f}: {link}")
+PYEOF
+)
+[ $_bad -eq 0 ] && ok "every relative link resolves"
+
+# 5. The grep-c trap: grep exits 1 on zero matches, so any `grep -c`
 #    inside a command substitution or an assignment must carry
 #    `|| true` or the enclosing script dies on the empty case.
 step "grep-c trap scan"
@@ -92,7 +121,7 @@ while IFS= read -r line; do
 done < <(grep -rn 'grep -c' tools/ .githooks/ 2>/dev/null | grep -E '\$\(|=[^=]' | grep -v '|| true')
 [ $_bad -eq 0 ] && ok "no unguarded grep -c in error-exit contexts"
 
-# 5. The rulebook: every enforced rule has an enforcer and a live
+# 6. The rulebook: every enforced rule has an enforcer and a live
 #    proof, and the table is never empty.
 step "rulebook"
 if tools/rulebook.sh check; then
