@@ -4,9 +4,9 @@
 
 ## Why
 
-<!-- Why is this change needed? Link to the issue it resolves. -->
+<!-- Why is this change needed? Link to the story it serves. -->
 
-Closes #
+Story: <!-- <PREFIX>-NNN -->
 
 ## Type of Change
 
@@ -21,11 +21,10 @@ Closes #
 
 ## Checklist
 
-- [ ] Tests written for all new behavior
-- [ ] All tests pass locally (`mise run test`)
-- [ ] All checks pass locally (`mise run validate`)
-- [ ] Documentation updated (if behavior changed)
-- [ ] CHANGELOG updated under `[Unreleased]`
+- [ ] Every acceptance criterion is met and visible in the diff
+- [ ] Tests written for all new behavior (`mise run test`)
+- [ ] The lint gate passes (`mise run lint`)
+- [ ] Docs updated with the change
 - [ ] Self-reviewed -- no debug code, no commented-out blocks, no TODOs left behind
 
 ## Notes for Reviewers

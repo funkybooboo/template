@@ -16,35 +16,10 @@ permissions:
 
 jobs:
   # ----------------------------------------------------------------------------
-  # Format
-  # Verify code is formatted correctly. Fail fast -- no point running other
-  # checks if the code isn't even formatted.
-  # ----------------------------------------------------------------------------
-  format:
-    name: Format
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-
-      # Uncomment the setup step for your language:
-      # - uses: actions/setup-node@v4
-      #   with: { node-version: '22', cache: 'npm' }
-      # - uses: actions/setup-python@v5
-      #   with: { python-version: '3.12' }
-      # - uses: actions-rust-lang/setup-rust-toolchain@v1
-      # - uses: actions/setup-go@v5
-      #   with: { go-version: '1.23' }
-
-      - name: Install dependencies
-        run: mise run setup
-
-      - name: Check formatting
-        run: mise run format:check
-
-  # ----------------------------------------------------------------------------
   # Lint
-  # Static analysis and style enforcement.
+  # The repo's own gate: shell syntax, JSON validity, ASCII content,
+  # the grep-c trap scan, and the rulebook. Same command as local
+  # `mise run lint`.
   # ----------------------------------------------------------------------------
   lint:
     name: Lint
@@ -53,100 +28,66 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
-      - name: Install dependencies
-        run: mise run setup
-
-      - name: Run linter
-        run: mise run lint
+      - name: Run the repo lint gate
+        run: tools/lint.sh
 
   # ----------------------------------------------------------------------------
-  # Type Check
-  # Verify type correctness (for typed languages).
-  # Remove this job if your language doesn't have a type checker.
+  # Rulebook
+  # Every enforced rule in RULEBOOK.md has an enforcer and a live
+  # proof; the table is never empty.
   # ----------------------------------------------------------------------------
-  type-check:
-    name: Type Check
+  rulebook:
+    name: Rulebook
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Check the rulebook
+        run: tools/rulebook.sh check
+
+  # ----------------------------------------------------------------------------
+  # Secrets
+  # Scan full history and each push for leaked credentials.
+  # ----------------------------------------------------------------------------
+  secrets:
+    name: Secrets
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
-      - name: Install dependencies
-        run: mise run setup
-
-      - name: Run type checker
-        run: mise run type-check
-
-  # ----------------------------------------------------------------------------
-  # Test
-  # Run the full test suite. Split into unit/integration/e2e if they have
-  # meaningfully different setup requirements or runtimes.
-  # ----------------------------------------------------------------------------
-  test:
-    name: Test
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Install dependencies
-        run: mise run setup
-
-      - name: Run tests
-        run: mise run test
-
-      - name: Upload coverage
-        # Uncomment and configure for your coverage service:
-        # uses: codecov/codecov-action@v4
-        # with:
-        #   token: ${{ secrets.CODECOV_TOKEN }}
-        run: echo "Configure coverage upload for your project"
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # ----------------------------------------------------------------------------
-  # Build
-  # Verify the project builds cleanly.
-  # Remove this job if your project has no build step.
+  # Stack (template slot)
+  # Add one job per stack task (test, build, type-check) that calls the
+  # mise task of the same name. Delete this comment block when the
+  # stack jobs are real.
   # ----------------------------------------------------------------------------
-  build:
-    name: Build
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Install dependencies
-        run: mise run setup
-
-      - name: Build
-        run: mise run build
-
-  # ----------------------------------------------------------------------------
-  # Security
-  # Audit dependencies for known vulnerabilities.
-  # ----------------------------------------------------------------------------
-  security:
-    name: Security
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v6
-
-      - name: Install dependencies
-        run: mise run setup
-
-      - name: Audit dependencies
-        run: mise run deps:audit
+  # test:
+  #   name: Test
+  #   runs-on: ubuntu-latest
+  #   timeout-minutes: 30
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #     - uses: jdx/mise-action@v2
+  #     - run: mise run test
 
   # ----------------------------------------------------------------------------
   # All Checks
-  # A single job that requires all others to pass. Use this as the required
-  # status check in branch protection rules -- that way you only need to update
-  # one rule when you add or remove jobs above.
+  # A single job that requires all others to pass. Use this as the
+  # required status check in branch protection rules -- that way only
+  # one rule needs updating when jobs are added or removed.
   # ----------------------------------------------------------------------------
   all-checks:
     name: All Checks
     runs-on: ubuntu-latest
-    needs: [format, lint, type-check, test, build, security]
+    needs: [lint, rulebook, secrets]
     if: always()
     steps:
       - name: Verify all jobs passed
