@@ -28,6 +28,11 @@ journal, or a place to think out loud.
    one it is.
 6. **Examples are load-bearing.** A short, real example beats a
    paragraph of description.
+7. **Directories are plural** unless they name one thing:
+   `stories/`, `guides/`, `specs/` hold many; a role home
+   (`docs/user/`, `docs/dev/`) is named for the singular role it
+   serves; a mass noun (`reference/`, `history/`) is one thing.
+   Same rule outside docs: `tools/`, `tests/`, not `tool/`.
 
 ## Where things live
 
