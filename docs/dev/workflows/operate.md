@@ -1,0 +1,44 @@
+# Operate
+
+<!-- SLOT: keep this workflow only if this repo runs a service,
+     device, or deployment. Delete it otherwise. -->
+
+For anyone who keeps the thing this repo builds running in the world.
+When you would read this: before deploying, during an incident, or
+when the running thing drifted from what the repo declares.
+
+The principle is the same one the rest of the repo runs on: the repo
+is the source of truth. Hand edits on the running thing do not
+survive; change the repo, then converge the running thing to it.
+
+## Deploy
+
+- Deployment is a repeatable, reviewed action from the repo -- not a
+  sequence of remembered console steps.
+- The runtime is declared and locked, like everything the repo runs:
+  what the service needs is pinned, so the deploy is the same today
+  and on a fresh machine.
+- One heavy operation per window; verify after every change with the
+  read-only check before touching anything else.
+
+## Monitor
+
+- Alert on symptoms the role feels, not internal causes: end-to-end
+  checks of what the user experiences.
+- Every alert is actionable; an alert nobody acts on is noise and
+  gets deleted.
+- The dashboards and checks live with the repo's declarations, so
+  drift is visible in one place.
+
+## Incident
+
+- Stabilize first: restore service, then diagnose.
+- The incident gets a dated record in [plans/history/](../../../plans/history/)
+  like any shipped story: what was felt, what was found, what fixed
+  it.
+- Then the reflex: the defect is a class -- fix the class, prove the
+  check fires, record the rulebook row ([fix.md](./fix.md)). A
+  postmortem that ends without a new guard is a eulogy.
+
+The project's needs trump the template: adapt this workflow, but keep
+the repo the source of truth.

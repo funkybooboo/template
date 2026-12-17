@@ -17,13 +17,16 @@ page and no other context.
    story. Keep a house word only when no plain word exists.
 4. **Calm and factual.** No drama words, no hedging, no reassurance,
    no capitalization for emphasis. Caps mark identifiers.
-5. **Write for the reader's question, not the writer's process.**
+5. **One sentence per line.** A paragraph is consecutive lines -- it
+   renders as flowing text, and every edit stays a one-line diff.
+   Lists, tables, and code blocks keep their natural shape.
+6. **Write for the reader's question, not the writer's process.**
    A reader wants to know what is true and what to do; how you got
    there belongs in the history record, not the doc.
-6. **Decisions change by superseding.** A new record or a status
+7. **Decisions change by superseding.** A new record or a status
    header -- never by quietly rewriting what was decided. Wording can
    be cleaned anywhere; the decision itself cannot.
-7. **ASCII only.** No Unicode arrows, emoji, curly quotes, em dashes,
+8. **ASCII only.** No Unicode arrows, emoji, curly quotes, em dashes,
    or decorative symbols. `->` not the arrow, `--` not the em dash.
    The lint gate enforces this; vendored content that legitimately
    needs non-ASCII carries a path exemption in `tools/lint.sh`.

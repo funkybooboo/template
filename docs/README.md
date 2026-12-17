@@ -40,10 +40,12 @@ and a docs home like these two. The process lives in
 
 | Read | When |
 |---|---|
+| [workflows/README.md](./dev/workflows/README.md) | before the first piece of work -- the shape of the whole loop |
 | [workflows/plan.md](./dev/workflows/plan.md) | before proposing or starting any piece of work |
 | [workflows/build.md](./dev/workflows/build.md) | before writing code |
 | [workflows/ship.md](./dev/workflows/ship.md) | when acceptance criteria pass |
 | [workflows/fix.md](./dev/workflows/fix.md) | when something breaks, fails a check, or gets corrected |
+| [workflows/operate.md](./dev/workflows/operate.md) | when this repo runs a service, a device, or a deployment |
 | [standards/code.md](./dev/standards/code.md) | while writing any code |
 | [standards/testing.md](./dev/standards/testing.md) | while writing any test |
 | [standards/design.md](./dev/standards/design.md) | before modeling a domain or drawing a boundary |

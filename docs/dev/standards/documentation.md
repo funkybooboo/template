@@ -36,6 +36,8 @@ journal, or a place to think out loud.
 - The day-to-day loop: [workflows/](../workflows/)
 - What good looks like: [standards/](./)
 - The toolbelt: [reference/tooling.md](../reference/tooling.md)
+- Feature-specific developer guides: [guides/](../guides/) -- the
+  home grows only when a real guide exists
 - What is enforced and why: [RULEBOOK.md](../../../RULEBOOK.md)
 - What shipped and when: `plans/history/` and `CHANGELOG.md`
 - Decisions taken: [plans/adrs/](../../../plans/adrs/); specs and reasoning: [plans/specs/](../../../plans/specs/); decisions pending:
