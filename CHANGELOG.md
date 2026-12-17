@@ -11,6 +11,33 @@ and entries here link there when a reader would want it.
 
 ---
 
+## [Unreleased]
+
+### Added
+
+- Link resolution joined the lint gate: every relative markdown
+  link must point at a file that exists. It proved itself on its
+  first run, catching pre-v2 links that survived the devenv
+  rebuild.
+- [docs/dev/workflows/README.md](./docs/dev/workflows/README.md) --
+  the high-level loop (intend, build, verify, ship, learn), the
+  shape the four workflow files form.
+- [docs/dev/workflows/operate.md](./docs/dev/workflows/operate.md)
+  -- a marked slot for repos that run a service, device, or
+  deployment.
+- [docs/dev/guides/README.md](./docs/dev/guides/README.md) -- the
+  mocked-out home for feature-specific developer guides.
+- The one-sentence-per-line prose convention is back in
+  [writing.md](./docs/dev/standards/writing.md): the repo's files
+  practice it, so the standard teaches it.
+
+### Fixed
+
+- The README's instantiate checklist still taught `mise`, a
+  toolchain v2 deleted -- it now walks `devenv shell` and leads
+  with the Use this template button. A pre-v2 `plans/design/`
+  link in open-questions.md is repointed at `plans/adrs/`.
+
 ## [2.0.0] - 2026-12-17
 
 ### Changed
