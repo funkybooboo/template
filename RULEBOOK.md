@@ -20,13 +20,13 @@ expiry date, and the approval -- `exempt until 2027-06-01 (reason:
 | rule | enforcer | proof |
 |---|---|---|
 | example: no raw SQL string concatenation | parameterized-query lint | abc1234 (example row -- delete me, add your first real rule) |
-| commit messages follow Conventional Commits, and cite a story when this repo uses story prefixes | tools/commitlint.sh via .githooks/commit-msg | v1.0.0 |
-| no secrets in commits | gitleaks (pre-commit scan + CI) | v1.0.0 |
-| every shell file parses | tools/lint.sh (bash -n) | v1.0.0 |
-| every tracked JSON file is valid | tools/lint.sh | v1.0.0 |
-| agent-written content is ASCII only | tools/lint.sh (ascii check) | v1.0.0 |
-| grep -c counts carry or-true in error-exit contexts | tools/lint.sh (grep-c trap scan) | v1.0.0 |
-| every enforced rule has an enforcer and a live proof, and this table is never empty | tools/rulebook.sh check | v1.0.0 |
+| commit messages follow Conventional Commits, and cite a story when this repo uses story prefixes | tools/commitlint.sh via .githooks/commit-msg | 0197866 |
+| no secrets in commits | gitleaks (pre-commit scan + CI) | 0197866 |
+| every shell file parses | tools/lint.sh (bash -n) | 0197866 |
+| every tracked JSON file is valid | tools/lint.sh | 0197866 |
+| agent-written content is ASCII only | tools/lint.sh (ascii check) | 0197866 |
+| grep -c counts carry or-true in error-exit contexts | tools/lint.sh (grep-c trap scan) | 0197866 |
+| every enforced rule has an enforcer and a live proof, and this table is never empty | tools/rulebook.sh check | 0197866 |
 
 When a defect appears: fix the class, not the instance; escalate the
 enforcer to the least skippable mechanism that works; prove it fires
