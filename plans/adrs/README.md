@@ -1,4 +1,4 @@
-# Design Records (ADRs)
+# ADRs
 
 For anyone about to make a choice that is expensive to reverse.
 When you would read this: a decision is forming that future

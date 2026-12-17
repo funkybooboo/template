@@ -15,7 +15,7 @@ check, or when something just fired and you want to know what.
 | `tools/rulebook.sh check` | inside the lint gate, and CI | every enforced rule has an enforcer and a live proof; the table is never empty |
 | CI (`.github/workflows/ci.yml`) | every push and PR | the lint gate, the rulebook check, a secret scan -- the same commands, so local green means CI green |
 
-Hooks are wired once per clone by `mise run setup`
+Hooks are wired once per clone by `devenv shell`
 (`git config core.hooksPath .githooks`). `--no-verify` is an escape
 hatch whose use is recorded in the rulebook, not a convenience.
 
@@ -45,10 +45,19 @@ When a defect teaches a rule (the method:
    "proof sha"`.
 4. CI runs the gate, so nothing else needs wiring.
 
-## mise tasks
+## devenv tasks
 
-`mise tasks ls` lists them; `mise.toml` defines them. The real ones:
-`setup` (wires hooks, installs tools), `lint`, `rulebook-check`,
-`secrets:scan`. The stack slots (`dev`, `test`, `build`, `format`)
-are marked placeholders -- fill them in for your stack and point CI
-at the same names.
+`devenv tasks list` lists them; `devenv.nix` defines them, and the
+flake lock hash-pins every tool they run. The real ones:
+`guard:lint`, `guard:rulebook-check`, `secrets:scan`. Stack slots
+(`test`, `build`, `dev` processes) land in the same file as a
+repo's own namespace when it adopts one.
+
+The runtime principle (v2): everything the repo's tasks and guards
+invoke -- bash, the text utilities, git, python, gitleaks -- comes
+from `packages` in devenv.nix, locked by the flake, never from the
+machine. Editors and human-shell conveniences stay system concerns.
+`tools/lib.sh` makes it real from any shell: it re-execs its caller
+under the profile's pinned bash and puts the profile's bin first on
+PATH, so a commit from a bare shell runs on the locked runtime
+without anyone entering the shell first.

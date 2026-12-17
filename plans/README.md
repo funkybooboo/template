@@ -10,7 +10,8 @@ remember which file holds which kind of truth.
 |---|---|
 | [roadmap.md](./roadmap.md) | the queue: the work, in order. The list is the plan. |
 | [stories/](./stories/) | one file per story; the format and lifecycle are in [stories/README.md](./stories/README.md) |
-| [design/](./design/) | ADRs: decisions already made |
+| [specs/](./specs/) | the reasoning behind stories: research, reviews, the shape of a solution |
+| [adrs/](./adrs/) | ADRs: decisions already made, one numbered record each |
 | [open-questions.md](./open-questions.md) | decisions not yet made |
 | [history/](./history/) | one dated record per shipped story |
 
@@ -47,5 +48,5 @@ is an open question, not a story.
    stories are records.
 
 A dead idea is removed completely: the story file, the roadmap line,
-any design records. Git history is the archive. The repo records no
+any spec records. Git history is the archive. The repo records no
 dead ideas.

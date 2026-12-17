@@ -4,13 +4,18 @@
 # Keep this fast -- it runs on every commit. Slow checks (full test
 # suite, builds, stack linters) belong in CI or a pre-push hook.
 #
-# Wired by `mise run setup` (git config core.hooksPath .githooks).
-# The escape hatch is --no-verify -- using it is a recorded defect,
-# not a convenience.
+# Wired by `devenv shell` (git config core.hooksPath .githooks), the
+# one-time setup on a fresh clone. The escape hatch is --no-verify
+# -- using it is a recorded defect, not a convenience.
 
 set -uo pipefail
 
 REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+# the locked runtime: tools/lib.sh re-execs under the pinned bash
+# and puts the profile's tools on PATH (a fresh clone needs one
+# `devenv shell` first)
+source "$REPO_ROOT/tools/lib.sh"
 
 die_secrets() {
     printf 'ERROR: secret detected in staged changes\n' >&2
@@ -18,12 +23,13 @@ die_secrets() {
     exit 1
 }
 
-# 1. Secret scan on staged changes. gitleaks is installed by mise.
+# 1. Secret scan on staged changes. gitleaks is pinned in the
+#    devenv profile (tools/lib.sh put it on PATH).
 if command -v gitleaks >/dev/null 2>&1; then
     gitleaks protect --staged --no-banner --redact ||
         die_secrets
 else
-    printf '    [WARN]  gitleaks not installed; skipping secret scan (mise run setup installs it)\n'
+    printf '    [WARN]  gitleaks not installed; skipping secret scan (devenv shell builds the profile)\n'
 fi
 
 # 2. The repo lint gate.

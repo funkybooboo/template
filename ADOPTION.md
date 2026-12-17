@@ -15,7 +15,7 @@ repo's lived experience wins until its owner says otherwise.
 | Piece | What it is | Depends on |
 |---|---|---|
 | `tools/` (the toolbelt) | commitlint, rulebook, lint gate, lib | nothing outside `tools/` |
-| `.githooks/` + `mise run setup` | zero-dependency commit hooks | `tools/commitlint.sh`, `tools/lint.sh` |
+| `.githooks/` + `devenv shell` | commit hooks on a locked runtime | `tools/commitlint.sh`, `tools/lint.sh` |
 | `RULEBOOK.md` + `tools/rulebook.sh` | the registry of enforced rules | the lint gate for enforcement in CI |
 | `docs/` role homes | the reader-first doc tree | nothing; port the pattern, not the content |
 | `docs/dev/workflows/` | plan / build / ship / fix | `plans/` for the artifacts they reference |
@@ -25,7 +25,7 @@ repo's lived experience wins until its owner says otherwise.
 ## How to port a piece
 
 1. Copy it and its dependencies from the table above.
-2. Wire the guard that runs it (the hook, the CI job, the mise
+2. Wire the guard that runs it (the hook, the CI job, the devenv
    task) -- an unwired tool is prose.
 3. Seed the piece with the receiving repo's reality: real roles and
    prefixes, a first story, the rules that repo actually enforces.

@@ -38,7 +38,7 @@ journal, or a place to think out loud.
 - The toolbelt: [reference/tooling.md](../reference/tooling.md)
 - What is enforced and why: [RULEBOOK.md](../../../RULEBOOK.md)
 - What shipped and when: `plans/history/` and `CHANGELOG.md`
-- Decisions taken: `plans/design/`; decisions pending:
+- Decisions taken: [plans/adrs/](../../../plans/adrs/); specs and reasoning: [plans/specs/](../../../plans/specs/); decisions pending:
   `plans/open-questions.md`
 
 The docs map with the full when-to-read index is

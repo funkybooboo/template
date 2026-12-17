@@ -11,7 +11,40 @@ and entries here link there when a reader would want it.
 
 ---
 
-## [Unreleased]
+## [2.0.0] - 2026-12-17
+
+### Changed
+
+- The toolchain is devenv (nix) and the runtime is locked: every
+  tool the repo's tasks and guards invoke -- bash, the GNU text
+  utilities, git, python, gitleaks -- comes from `packages` in
+  [devenv.nix](./devenv.nix), hash-pinned by the flake lock, never
+  installed by the machine. Setup is one `devenv shell`; tasks run
+  under `guard:` and `secrets:` namespaces. **Breaking:** nix is
+  now a prerequisite of the template.
+- [tools/lib.sh](./tools/lib.sh) makes the lock real from any
+  shell: it re-execs its caller under the pinned bash and puts the
+  profile's tools first on PATH, so the guards run on the locked
+  runtime wherever they are invoked.
+- plans/design/ is now [plans/adrs/](./plans/adrs/README.md) -- the
+  ADR home named for its content.
+- CI installs nix + the devenv binary cache and runs the same
+  tasks.
+
+### Added
+
+- [plans/specs/](./plans/specs/README.md): the reasoning home --
+  research, reviews, and the shape of a solution before it becomes
+  a story. Adopting repos gain a named home for pre-story
+  reasoning instead of improvising one.
+
+### Removed
+
+- `mise.toml` and the mise wiring -- devenv is the one front door.
+
+---
+
+## [1.0.0] - 2026-12-17
 
 ### Changed
 

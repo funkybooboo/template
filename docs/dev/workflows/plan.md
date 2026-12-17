@@ -46,7 +46,7 @@ sole plan-of-record: the list, in order, is the plan. Add the story to
 the list where it should land -- edit the order whenever the order
 should change. Two places record nothing else: open questions go in
 [plans/open-questions.md](../../../plans/open-questions.md), decisions
-already made go in [plans/design/](../../../plans/design/) as ADRs.
+already made go in [plans/adrs/](../../../plans/adrs/) as ADRs; the reasoning behind a story is a spec in [plans/specs/](../../../plans/specs/).
 
 ## Dead ideas
 

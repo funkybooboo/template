@@ -64,6 +64,6 @@ Each one adds complexity; make it pay.
 ## Recording the decision
 
 A boundary, a pattern adoption, or a technology choice that is hard
-to reverse gets an ADR in [plans/design/](../../../plans/design/) --
+to reverse gets an ADR in [plans/adrs/](../../../plans/adrs/) --
 decided things are recorded, not remembered. The intake rules live
 there.

@@ -13,7 +13,7 @@
 # check that finds nothing fails).
 #
 # Stack-specific checks (type checkers, unit tests, formatters) do
-# not belong here -- they belong in mise tasks named by CI, added per
+# not belong here -- they belong in devenv tasks named by CI, added per
 # project.
 #
 # Usage:

@@ -22,8 +22,8 @@ Story: <!-- <PREFIX>-NNN -->
 ## Checklist
 
 - [ ] Every acceptance criterion is met and visible in the diff
-- [ ] Tests written for all new behavior (`mise run test`)
-- [ ] The lint gate passes (`mise run lint`)
+- [ ] Tests written for all new behavior (`devenv tasks run test`
+- [ ] The lint gate passes (`devenv tasks run guard:lint`)
 - [ ] Docs updated with the change
 - [ ] Self-reviewed -- no debug code, no commented-out blocks, no TODOs left behind
 

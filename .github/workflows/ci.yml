@@ -19,17 +19,29 @@ jobs:
   # Lint
   # The repo's own gate: shell syntax, JSON validity, ASCII content,
   # the grep-c trap scan, and the rulebook. Same command as local
-  # `mise run lint`.
+  # `devenv tasks run guard:lint`, on the locked runtime -- the
+  # devenv binary cache is a prerequisite, not an optimization
+  # (without it the runner rebuilds the profile from source and
+  # outruns any sane timeout).
   # ----------------------------------------------------------------------------
   lint:
     name: Lint
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6
 
+      - uses: cachix/install-nix-action@v31
+
+      - uses: cachix/cachix-action@v16
+        with:
+          name: devenv
+
+      - name: Install devenv
+        run: nix profile add nixpkgs#devenv
+
       - name: Run the repo lint gate
-        run: tools/lint.sh
+        run: devenv tasks run guard:lint
 
   # ----------------------------------------------------------------------------
   # Rulebook
@@ -43,8 +55,17 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      - uses: cachix/install-nix-action@v31
+
+      - uses: cachix/cachix-action@v16
+        with:
+          name: devenv
+
+      - name: Install devenv
+        run: nix profile add nixpkgs#devenv
+
       - name: Check the rulebook
-        run: tools/rulebook.sh check
+        run: devenv tasks run guard:rulebook-check
 
   # ----------------------------------------------------------------------------
   # Secrets
@@ -65,9 +86,9 @@ jobs:
 
   # ----------------------------------------------------------------------------
   # Stack (template slot)
-  # Add one job per stack task (test, build, type-check) that calls the
-  # mise task of the same name. Delete this comment block when the
-  # stack jobs are real.
+  # Add one job per stack task (test, build, type-check) that calls
+  # the devenv task of the same name. Delete this comment block
+  # when the stack jobs are real.
   # ----------------------------------------------------------------------------
   # test:
   #   name: Test
@@ -75,8 +96,12 @@ jobs:
   #   timeout-minutes: 30
   #   steps:
   #     - uses: actions/checkout@v6
-  #     - uses: jdx/mise-action@v2
-  #     - run: mise run test
+  #     - uses: cachix/install-nix-action@v31
+  #     - uses: cachix/cachix-action@v16
+  #       with:
+  #         name: devenv
+  #     - run: nix profile add nixpkgs#devenv
+  #     - run: devenv tasks run test
 
   # ----------------------------------------------------------------------------
   # All Checks

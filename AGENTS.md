@@ -7,16 +7,16 @@ is the docs map. This file points; it holds no rules of its own.
 ## Setup
 
 ```bash
-mise run setup        # wires git hooks (.githooks) and installs tools
+devenv shell          # one-time setup: builds the locked runtime, wires git hooks
 ```
 
 ## Commands
 
 ```bash
-mise run lint         # the repo gate: shell syntax, json, ascii, rulebook
-mise run rulebook-check
-mise run secrets:scan
-mise tasks ls         # everything else; stack slots are marked
+devenv tasks run guard:lint         # the repo gate: shell syntax, json, ascii, rulebook
+devenv tasks run guard:rulebook-check
+devenv tasks run secrets:scan
+devenv tasks list     # everything else; stack slots are marked
 ```
 
 ## How work flows

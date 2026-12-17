@@ -20,6 +20,10 @@
 
 set -uo pipefail
 
+# the pinned runtime: re-exec under the profile's bash and put its
+# tools on PATH (tools/lib.sh; sourced by scripts, never by a shell)
+source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
+
 STORY_PREFIXES=""
 
 MSG_FILE="${1:-}"
