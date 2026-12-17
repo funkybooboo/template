@@ -1,43 +1,49 @@
-# AI Assistant Rules
+# AGENTS.md
 
-Project-specific rules for AI coding assistants working in this repository.
+Router for AI coding agents working in this repository. Humans:
+[README.md](README.md) is the front door, [docs/README.md](docs/README.md)
+is the docs map. This file points; it holds no rules of its own.
 
-## Character Encoding
+## Setup
 
-- Use ASCII only in source code, configuration, and documentation
-- Variable names, function names, comments, commit messages, and doc prose must be ASCII
-- User-supplied data (strings, file contents, database values) may be non-ASCII — handle it correctly, just don't introduce non-ASCII into the codebase itself
-- No Unicode arrows (→ ← ↑ ↓), emoji, curly quotes (" "), en/em dashes (– —), or decorative symbols in code or docs
-- Use plain ASCII alternatives: `->` not `→`, `--` not `—`, `"` not `"`, `...` not `…`
+```bash
+mise run setup        # wires git hooks (.githooks) and installs tools
+```
 
-## Code Quality
+## Commands
 
-- Write clean, maintainable, self-documenting code
-- Use meaningful names; prefer clarity over cleverness
-- Follow existing patterns in the codebase before introducing new ones
-- Keep functions focused on a single responsibility
-- Read files before editing; make surgical changes
+```bash
+mise run lint         # the repo gate: shell syntax, json, ascii, rulebook
+mise run rulebook-check
+mise run secrets:scan
+mise tasks ls         # everything else; stack slots are marked
+```
 
-## Testing
+## How work flows
 
-- Write tests alongside code — test first when practical
-- Test behavior and contracts, not implementation details
-- Tests must pass before finishing any task
+The day-to-day loop is four documents:
 
-## Documentation
+- Propose or start work: [docs/dev/workflows/plan.md](docs/dev/workflows/plan.md)
+- Write code: [docs/dev/workflows/build.md](docs/dev/workflows/build.md)
+- Land it: [docs/dev/workflows/ship.md](docs/dev/workflows/ship.md)
+- Anything went wrong: [docs/dev/workflows/fix.md](docs/dev/workflows/fix.md)
 
-- Update docs in the same change as the code they describe
-- Write for the reader, not the writer — assume no prior context
-- Document "why", not "what"
+## What good looks like
 
-## Git
+- Code and tests: [docs/dev/standards/code.md](docs/dev/standards/code.md),
+  [testing.md](docs/dev/standards/testing.md),
+  [design.md](docs/dev/standards/design.md)
+- Every file's prose: [docs/dev/standards/writing.md](docs/dev/standards/writing.md)
+- The toolbelt and the guards: [docs/dev/reference/tooling.md](docs/dev/reference/tooling.md)
 
-- Follow conventional commits: `type(scope): description`
-- Keep commits small and focused
-- Never commit secrets, credentials, or `.env` files
+## Commit rules
 
-## When in Doubt
+Conventional Commits, validated by `tools/commitlint.sh`. If this
+repo names story prefixes, every commit also carries a
+`Story: <PREFIX>-NNN` footer. The enforced rules and their proofs:
+[RULEBOOK.md](RULEBOOK.md).
 
-- Ask before assuming
-- Prefer the simplest solution that works
-- Match existing style unless asked to change it
+## When in doubt
+
+The repo's own docs are the authority; ask the owner before
+inventing a convention. The project's needs trump the template.

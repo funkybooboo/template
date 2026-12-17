@@ -1,48 +1,59 @@
 # Project Name
 
-> One sentence: what this project does and who it's for.
+> If you want to go fast, go deep first.
 
-[![CI](https://github.com/username/project-name/actions/workflows/ci.yml/badge.svg)](https://github.com/username/project-name/actions/workflows/ci.yml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](./LICENSE)
+A language-agnostic, project-type-agnostic template that seeds how
+software is worked: every change serves a named user, every choice is
+on record, every mistake becomes a guard. Clone it, run through the
+checklist, and the repo already runs -- stories, decision records,
+guards that learn from defects.
 
----
+Licensed under [AGPL-3.0](./LICENSE).
 
-## What Is It?
+## Using this template
 
-<!-- 2-4 sentences. What problem does this solve? Who is it for?
-     What would someone have to do without it? -->
+Clone, then work the checklist and delete it:
 
-## Getting Started
+1. **Name it.** Replace `Project Name`, this one-liner, and every
+   marked placeholder you find.
+2. **Pick your roles.** Every project has at least a user and a dev
+   ([plans/README.md](./plans/README.md) names them). Add roles as
+   you discover them; set their prefixes in
+   `tools/commitlint.sh` (`STORY_PREFIXES`) so every commit cites
+   its story.
+3. **Run setup.** `mise run setup` wires the git hooks and installs
+   the tools.
+4. **Fill the stack slots.** The marked tasks at the bottom of
+   `mise.toml`, the commented job in `.github/workflows/ci.yml`, and
+   your `.gitignore` sections. Delete every slot you don't use.
+5. **Seed the rulebook.** Replace the example row in
+   [RULEBOOK.md](./RULEBOOK.md) with the rules this repo actually
+   enforces, as they prove themselves.
+6. **Write the first story** in [plans/stories/](./plans/stories/)
+   and queue it on [plans/roadmap.md](./plans/roadmap.md).
+7. **Delete this checklist** and the marked examples (the example
+   row in the rulebook, the example open question, the example
+   history record) once real ones exist.
 
-```bash
-git clone https://github.com/username/project-name.git
-cd project-name
-mise run setup
-cp .env.example .env
-mise run dev
-```
+Porting into an existing repo instead?
+[ADOPTION.md](./ADOPTION.md) is the map.
 
-See [Getting Started](./docs/02-getting-started.md) for full setup, configuration, and available commands.
-
-## Documentation
+## Where everything is
 
 | | |
 |---|---|
-| [Introduction](./docs/01-introduction.md) | What this project is and the values behind it |
-| [Getting Started](./docs/02-getting-started.md) | Setup, configuration, and your first run |
-| [Architecture](./docs/03-architecture.md) | How the project is structured and why |
-| [Code Standards](./docs/04-code-standards.md) | Naming, style, and enforcement |
-| [Testing](./docs/05-testing.md) | Philosophy, strategy, and how to run tests |
-| [Contributing](./docs/06-contributing.md) | How to get involved |
-| [Git Workflow](./docs/07-git-workflow.md) | Branching, commits, and pull requests |
-| [Design Patterns](./docs/08-design-patterns.md) | Patterns used in this project and when to apply them |
-| [Feature Development](./docs/09-feature-development-loop.md) | End-to-end process from idea to production |
-| [Documentation Standards](./docs/10-documentation-standards.md) | How to write and maintain docs |
+| [Documentation](./docs/README.md) | the docs map, with a when-to-read index |
+| [Workflows](./docs/dev/workflows/) | plan, build, ship, fix -- the day-to-day loop |
+| [Standards](./docs/dev/standards/) | code, testing, design, writing, documentation |
+| [Tooling](./docs/dev/reference/tooling.md) | the toolbelt and how the guards are wired |
+| [Rulebook](./RULEBOOK.md) | every enforced rule, its enforcer, its proof |
+| [Plans](./plans/README.md) | roadmap, stories, ADRs, history, open questions |
+| [Adoption](./ADOPTION.md) | porting pieces of this into an existing repo |
+| [Changelog](./CHANGELOG.md) | what changed, for humans |
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](./CONTRIBUTING.md) to get started.
-
-## License
-
-[GPL-3.0](./LICENSE)
+[CONTRIBUTING.md](./CONTRIBUTING.md), in one line: work flows
+[plan -> build -> ship](./docs/dev/workflows/plan.md), and
+[fix.md](./docs/dev/workflows/fix.md) is what runs when anything
+goes wrong.

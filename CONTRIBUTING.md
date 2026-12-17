@@ -1,32 +1,23 @@
 # Contributing
 
-Thanks for your interest in contributing!
+Thanks for your interest in contributing.
 
-The full contributing guide lives in the docs:
+Work here flows through four documents, and they are short:
 
-**[docs/06-contributing.md](./docs/06-contributing.md)**
+1. **Propose**: [docs/dev/workflows/plan.md](./docs/dev/workflows/plan.md) --
+   a story names who benefits and what done means.
+2. **Build**: [docs/dev/workflows/build.md](./docs/dev/workflows/build.md) --
+   tests first, small commits, the pipeline is the judge.
+3. **Ship**: [docs/dev/workflows/ship.md](./docs/dev/workflows/ship.md) --
+   the story flips, the record lands.
+4. **Anything went wrong**: [docs/dev/workflows/fix.md](./docs/dev/workflows/fix.md) --
+   fix the class, prove the check fires, record it in the
+   [rulebook](./RULEBOOK.md).
 
-It covers:
-- How to report bugs and request features
-- The development workflow (branch -> test -> implement -> PR)
-- Commit message format (Conventional Commits)
-- Pull request standards
-- The code review process
-
-## Quick Reference
-
-```bash
-# Set up your development environment
-mise run setup
-
-# Run all checks before pushing
-mise run validate
-
-# Commit format
-git commit -m "type(scope): description"
-# types: feat fix docs style refactor perf test build ci chore revert
-```
+Commits follow Conventional Commits. Bugs and features go through
+GitHub issues; security reports follow [SECURITY.md](./SECURITY.md).
 
 ## Code of Conduct
 
-This project follows the [Contributor Covenant](./CODE_OF_CONDUCT.md). Be respectful and constructive.
+This project follows the [Contributor Covenant](./CODE_OF_CONDUCT.md).
+Be respectful and constructive.
