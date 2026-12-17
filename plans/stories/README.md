@@ -1,61 +1,54 @@
-# User Stories
+# Stories
 
-One file per story. Name files `US-NNN-short-title.md`.
+For anyone proposing, reading, or shipping a piece of work.
+When you would read this: you are about to propose work, or you want
+to know what a story should look like.
 
-## Status Legend
+A story is one file here, named `<PREFIX>-NNN-short-title.md`. The
+prefix names the role the story serves; the roles and their prefixes
+are declared in [../README.md](../README.md).
 
-| Symbol | Meaning |
-|--------|---------|
-| [ ] | Planned -- not started |
-| [/] | In progress |
-| [x] | Complete |
-| [-] | Cancelled |
-
-## Index
-
-| Story | Title | Status |
-|-------|-------|--------|
-| [US-001](./US-001-example.md) | Example story (delete me) | [ ] |
-
----
-
-## Story Template
-
-Copy this when creating a new story:
+## The template
 
 ```markdown
-# US-NNN: Short Title
+# <PREFIX>-NNN: short title
 
-## Story
+As a <role>, I want <capability>, so that <benefit>.
 
-**As a** [role]
-**I want** [capability]
-**So that** [benefit]
+## Acceptance criteria
 
-## Context
+### AC1: <name>
 
-[Why does this matter? What problem does it solve? What happens without it?]
+Given <a state>, when <an action>, then <an outcome>.
 
-## Acceptance Criteria
+## Status
 
-### AC1: [Name]
-**Given** [precondition]
-**When** [action]
-**Then** [expected result]
-
-### AC2: [Name]
-...
-
-## Business Rules
-
-- BR1: [Rule]
-- BR2: [Rule]
-
-## Definition of Done
-
-- [ ] All acceptance criteria pass
-- [ ] Tests written and passing
-- [ ] Documentation updated
-- [ ] CHANGELOG updated
-- [ ] Code reviewed and merged
+planned
 ```
+
+## What makes a story healthy
+
+- **Vertical.** The role can see the result. "Build the API" is not a
+  story; "as a user, I can fetch my data over the API" is.
+- **Checkable.** Every criterion is a given/when/then scenario, so
+  done is a fact, not a feeling.
+- **Small and independent.** A few focused sessions; no story waits
+  on another. Split by finding the smaller user-visible slice, never
+  by architectural layer.
+- **Honest.** The story captures the need; the solution is
+  negotiable until the build starts.
+
+## The lifecycle
+
+1. **planned** -- proposed, queued on the
+   [roadmap](../roadmap.md).
+2. **doing** -- being built ([the build workflow](../../docs/dev/workflows/build.md)).
+3. **done** -- acceptance criteria met; the story file stays here as
+   the record, and its beat lands in [../history/](../history/)
+   ([the ship workflow](../../docs/dev/workflows/ship.md)).
+
+Every commit cites the story it serves in a `Story: <PREFIX>-NNN`
+footer once prefixes are set in `tools/commitlint.sh`.
+
+A dead idea is removed completely -- story file, roadmap line, any
+design records. Git history is the archive.

@@ -1,24 +1,51 @@
 # Plans
 
-Project planning, decisions, and history.
+The planning layer: how work is proposed, prioritized, and recorded.
+For anyone proposing work or wondering where a piece of planning
+lives.
+When you would read this: before proposing work, or when you cannot
+remember which file holds which kind of truth.
 
-| Directory | What lives here |
-|-----------|----------------|
-| [`roadmap.md`](./roadmap.md) | Versioned milestones and feature backlog |
-| [`stories/`](./stories/) | User stories with acceptance criteria |
-| [`specs/`](./specs/) | Technical specifications for complex features |
-| [`decisions/`](./decisions/) | Architecture Decision Records (ADRs) |
-| [`retrospectives/`](./retrospectives/) | Sprint and release retrospectives |
+| Path | What it holds |
+|---|---|
+| [roadmap.md](./roadmap.md) | the queue: the work, in order. The list is the plan. |
+| [stories/](./stories/) | one file per story; the format and lifecycle are in [stories/README.md](./stories/README.md) |
+| [design/](./design/) | ADRs: decisions already made |
+| [open-questions.md](./open-questions.md) | decisions not yet made |
+| [history/](./history/) | one dated record per shipped story |
 
-## How to Use This Directory
+## Roles pick prefixes
 
-**Starting a new feature?**
-1. Write a user story in `stories/` -- define the problem and acceptance criteria first
-2. If the implementation is complex, write a technical spec in `specs/`
-3. If you're making a significant architectural decision, write an ADR in `decisions/`
+Work serves roles; the roles are named here. Two base roles ship
+with the template, and every software project has at least them:
 
-**Finishing a release?**
-Write a retrospective in `retrospectives/` -- what went well, what didn't, what to change.
+- **user** -- the people who use what this repo builds.
+  Stories: `USER-nn`; docs home: [../docs/user/](../docs/user/)
+- **dev** -- the people who change this repo, human and agent alike.
+  Stories: `DEV-nn`; docs home: [../docs/dev/](../docs/dev/)
 
-**Looking for context on a past decision?**
-Check `decisions/` -- every significant architectural choice should be documented there.
+A repo discovers more roles as it grows -- operator, contributor,
+household, API client. Adding one is three moves:
+
+1. Name the role and its prefix here.
+2. Set the prefix in `tools/commitlint.sh` (`STORY_PREFIXES`).
+3. Create its docs home under `docs/`, like the user home.
+
+The admission rule for all of them: nothing is done that does not
+make one of the named roles better. Work that cannot name its role
+is an open question, not a story.
+
+## The workflow
+
+1. Work is proposed as a story file ([the format](./stories/README.md)).
+2. The roadmap queues it; the list is the plan -- edit the order
+   whenever the order should change.
+3. Every commit cites its story in a `Story: <PREFIX>-NNN` footer
+   (enforced by `tools/commitlint.sh` once prefixes are set).
+4. When a story ships, its status flips to done and its dated record
+   lands in [history/](./history/). The story file stays: shipped
+   stories are records.
+
+A dead idea is removed completely: the story file, the roadmap line,
+any design records. Git history is the archive. The repo records no
+dead ideas.
